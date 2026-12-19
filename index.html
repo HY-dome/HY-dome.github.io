@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IndexYH | Personal Website</title>
+  <meta name="description" content="IndexYH - Crypto · Content · Builder" />
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <style>
+    :root {
+      --bg: #0a0b0f;
+      --bg-secondary: #12141c;
+      --bg-card: #161922;
+      --border: #1e2230;
+      --text: #e8eaed;
+      --text-muted: #8b92a5;
+      --accent: #00d4aa;
+      --accent-dim: #00d4aa33;
+      --accent-2: #6c5ce7;
+      --gradient: linear-gradient(135deg, #00d4aa 0%, #6c5ce7 100%);
+      --radius: 16px;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Background effects */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(0, 212, 170, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 170, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-1 {
+      top: -200px;
+      left: -100px;
+      background: var(--accent);
+    }
+
+    .glow-2 {
+      bottom: -200px;
+      right: -100px;
+      background: var(--accent-2);
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      backdrop-filter: blur(20px);
+      background: rgba(10, 11, 15, 0.8);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      padding: 0.75rem 2rem;
+      background: rgba(10, 11, 15, 0.95);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #0a0b0f !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover {
+      background: #00e6b8 !important;
+      color: #0a0b0f !important;
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* Hero */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 6rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-dim);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: var(--accent);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      width: fit-content;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0b0f;
+    }
+
+    .btn-primary:hover {
+      background: #00e6b8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 212, 170, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient);
+    }
+
+    .about-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0a0b0f;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 1rem;
+      background: var(--bg-secondary);
+      border-radius: 12px;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .about-text h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .tag {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      border-color: rgba(0, 212, 170, 0.4);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .project-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      background: var(--bg-secondary);
+      border-radius: 6px;
+      color: var(--text-muted);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-category {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .skill-category h3 {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-list {
+      list-style: none;
+    }
+
+    .skill-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-list li:last-child {
+      border-bottom: none;
+    }
+
+    .skill-list li::before {
+      content: '▹';
+      color: var(--accent);
+    }
+
+    /* Blog */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .blog-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .blog-card:hover {
+      border-color: rgba(0, 212, 170, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .blog-cover {
+      height: 140px;
+      background: var(--gradient);
+      opacity: 0.8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .blog-content {
+      padding: 1.5rem;
+    }
+
+    .blog-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 0.5rem;
+    }
+
+    .blog-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .blog-card p {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    /* Contact */
+    #contact {
+      text-align: center;
+      padding-bottom: 8rem;
+    }
+
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 3.5rem 2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.25s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      section {
+        padding: 4rem 1.25rem;
+      }
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: rgba(10, 11, 15, 0.98);
+      backdrop-filter: blur(20px);
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      z-index: 99;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 0.85rem 0;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="logo">IndexYH</div>
+      <ul class="nav-links">
+        <li><a href="#about">关于</a></li>
+        <li><a href="#projects">项目</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#blog">内容</a></li>
+        <li><a href="#contact" class="nav-cta">联系我</a></li>
+      </ul>
+      <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMenu()">关于</a>
+    <a href="#projects" onclick="closeMenu()">项目</a>
+    <a href="#skills" onclick="closeMenu()">技能</a>
+    <a href="#blog" onclick="closeMenu()">内容</a>
+    <a href="#contact" onclick="closeMenu()">联系我</a>
+  </div>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-badge">Open to collaborate</div>
+    <h1 class="hero-title">
+      构建 · 内容 · <span>加密</span>
+    </h1>
+    <p class="hero-desc">
+      你好，我是 IndexYH。专注加密货币生态、内容创作与项目增长，把想法变成可落地的产品和内容。
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">查看项目 →</a>
+      <a href="#contact" class="btn btn-secondary">联系合作</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="section-label">About</div>
+    <h2 class="section-title">关于我</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-avatar">IY</div>
+        <h3>IndexYH</h3>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">Crypto Builder · Content Creator</p>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-value">∞</div>
+            <div class="stat-label">探索中</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">OKX</div>
+            <div class="stat-label">生态</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">X</div>
+            <div class="stat-label">活跃</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <h3>从内容到产品，从想法到落地</h3>
+        <p>
+          我长期关注加密货币与区块链生态，尤其在 OKX 平台相关活动、用户增长、内容营销与达人任务方面积累了实战经验。
+        </p>
+        <p>
+          喜欢把复杂的概念讲清楚，也喜欢把有趣的想法快速做成可用的小工具或活动方案。目标是持续输出有价值的内容，同时参与有意思的项目。
+        </p>
+        <div class="tags">
+          <span class="tag">加密货币</span>
+          <span class="tag">内容创作</span>
+          <span class="tag">增长运营</span>
+          <span class="tag">OKX 生态</span>
+          <span class="tag">Web3</span>
+          <span class="tag">AI 工具</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="section-label">Projects</div>
+    <h2 class="section-title">项目与实践</h2>
+    <p class="section-desc">一些正在做或做过的事情，持续更新中。</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-icon">📢</div>
+        <h3>OKX 新用户邀请 & 达人任务</h3>
+        <p>策划与优化新用户邀请文案、达人任务脚本与活动落地，帮助提升转化与参与度。</p>
+        <div class="project-tags">
+          <span class="project-tag">增长</span>
+          <span class="project-tag">文案</span>
+          <span class="project-tag">OKX</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🎬</div>
+        <h3>加密内容短视频脚本</h3>
+        <p>针对平台规则与用户偏好，打磨专家任务向短视频脚本，兼顾信息密度与传播性。</p>
+        <div class="project-tags">
+          <span class="project-tag">脚本</span>
+          <span class="project-tag">内容</span>
+          <span class="project-tag">短视频</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🔍</div>
+        <h3>零成本 / 低成本项目挖掘</h3>
+        <p>持续研究与整理可参与的零成本加密项目与活动，输出可执行的参与路径与注意事项。</p>
+        <div class="project-tags">
+          <span class="project-tag">研究</span>
+          <span class="project-tag">空投</span>
+          <span class="project-tag">项目</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🎟️</div>
+        <h3>RAI 等活动玩法整理</h3>
+        <p>针对特定代币与平台活动（如抽奖、任务）进行规则拆解与参与策略整理。</p>
+        <div class="project-tags">
+          <span class="project-tag">活动</span>
+          <span class="project-tag">策略</span>
+          <span class="project-tag">社区</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🤖</div>
+        <h3>AI 辅助内容与研究流</h3>
+        <p>使用 AI 工具高效完成文案、脚本、资料整理与初步研究，形成可复用的工作流。</p>
+        <div class="project-tags">
+          <span class="project-tag">AI</span>
+          <span class="project-tag">效率</span>
+          <span class="project-tag">工具</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🌐</div>
+        <h3>个人品牌与内容阵地</h3>
+        <p>在 X 等平台持续输出，建立个人标识与信任，连接更多同频的人与机会。</p>
+        <div class="project-tags">
+          <span class="project-tag">品牌</span>
+          <span class="project-tag">X</span>
+          <span class="project-tag">社区</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="section-label">Skills</div>
+    <h2 class="section-title">能力与工具</h2>
+    <p class="section-desc">常用能力与工具栈，持续迭代。</p>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h3>📈 增长与运营</h3>
+        <ul class="skill-list">
+          <li>活动策划与落地</li>
+          <li>用户邀请与转化</li>
+          <li>达人 / 任务体系</li>
+          <li>数据观察与优化</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3>✍️ 内容创作</h3>
+        <ul class="skill-list">
+          <li>促销与邀请文案</li>
+          <li>短视频脚本</li>
+          <li>项目解读与科普</li>
+          <li>多平台内容适配</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3>🔗 加密与 Web3</h3>
+        <ul class="skill-list">
+          <li>OKX 生态熟悉</li>
+          <li>项目与活动研究</li>
+          <li>基础链上操作</li>
+          <li>风险与合规意识</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3>🛠 工具与效率</h3>
+        <ul class="skill-list">
+          <li>AI 辅助写作与研究</li>
+          <li>Notion / 文档协作</li>
+          <li>基础前端与自动化</li>
+          <li>多账号与内容管理</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section id="blog">
+    <div class="section-label">Content</div>
+    <h2 class="section-title">近期内容</h2>
+    <p class="section-desc">一些想法、拆解与记录（示例内容，可后续替换真实文章）。</p>
+    <div class="blog-grid">
+      <article class="blog-card">
+        <div class="blog-cover">📝</div>
+        <div class="blog-content">
+          <div class="blog-date">2026.12</div>
+          <h3>如何写好 OKX 新用户邀请文案</h3>
+          <p>从利益点、信任感与行动指令三个维度，拆解高转化邀请文案的结构。</p>
+        </div>
+      </article>
+      <article class="blog-card">
+        <div class="blog-cover">🎯</div>
+        <div class="blog-content">
+          <div class="blog-date">2026.12</div>
+          <h3>达人任务脚本优化笔记</h3>
+          <p>针对平台规则与完播率，记录几版脚本的调整思路与实测反馈。</p>
+        </div>
+      </article>
+      <article class="blog-card">
+        <div class="blog-cover">💡</div>
+        <div class="blog-content">
+          <div class="blog-date">2026.11</div>
+          <h3>零成本项目参与的基本框架</h3>
+          <p>信息收集 → 风险评估 → 操作清单 → 复盘，一套可复用的参与流程。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">保持联系</h2>
+    <div class="contact-box">
+      <p style="font-size: 1.15rem; margin-bottom: 0.5rem;">有合作、交流或项目想法？</p>
+      <p style="color: var(--text-muted); margin-bottom: 0.5rem;">欢迎通过以下方式找到我</p>
+      <div class="social-links">
+        <a href="https://x.com/IndexYH" target="_blank" rel="noopener" class="social-btn">
+          𝕏 &nbsp; @IndexYH
+        </a>
+        <a href="mailto:hello@example.com" class="social-btn">
+          ✉ &nbsp; 邮箱
+        </a>
+      </div>
+      <p style="margin-top: 2rem; font-size: 0.85rem; color: var(--text-muted);">
+        也可以直接在 X 上私信或回复我的内容
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 IndexYH · Built with curiosity</p>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // Smooth reveal on scroll (simple)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.project-card, .skill-category, .blog-card, .about-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
