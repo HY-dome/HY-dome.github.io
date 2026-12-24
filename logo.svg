@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="IndexYH">
+  <defs>
+    <linearGradient id="iyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00d4aa"/>
+      <stop offset="1" stop-color="#6c5ce7"/>
+    </linearGradient>
+  </defs>
+  <path d="M207.45,53.91 Q256.00,26.00 304.55,53.91 L407.45,113.09 Q456.00,141.00 456.00,197.00 L456.00,315.00 Q456.00,371.00 407.45,398.91 L304.55,458.09 Q256.00,486.00 207.45,458.09 L104.55,398.91 Q56.00,371.00 56.00,315.00 L56.00,197.00 Q56.00,141.00 104.55,113.09 Z" fill="url(#iyGrad)"/>
+  <g stroke="#0a0b0f" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M176 216 L256 290 L336 216"/>
+    <path d="M256 290 L256 374"/>
+  </g>
+</svg>

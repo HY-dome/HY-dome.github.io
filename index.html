@@ -5,6 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IndexYH | Personal Website</title>
   <meta name="description" content="IndexYH - Crypto · Content · Builder" />
+  <meta name="theme-color" content="#0a0b0f" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="mask-icon" href="favicon.svg" color="#00d4aa" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="IndexYH" />
+  <meta property="og:title" content="IndexYH | Personal Website" />
+  <meta property="og:description" content="IndexYH - Crypto · Content · Builder" />
+  <meta property="og:url" content="https://indexyh.is-a.dev/" />
+  <meta property="og:image" content="https://indexyh.is-a.dev/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@IndexYH" />
+  <meta name="twitter:title" content="IndexYH | Personal Website" />
+  <meta name="twitter:description" content="IndexYH - Crypto · Content · Builder" />
+  <meta name="twitter:image" content="https://indexyh.is-a.dev/og.png" />
   <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
   <style>
     :root {
@@ -103,9 +121,25 @@
     }
 
     .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
       font-weight: 700;
       font-size: 1.25rem;
       letter-spacing: -0.5px;
+      color: var(--text);
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      flex: none;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(0, 212, 170, 0.25));
+    }
+
+    .logo-text {
       background: var(--gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -321,10 +355,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
-      font-weight: 700;
-      color: #0a0b0f;
       margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .about-avatar img {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .about-stats {
@@ -607,6 +645,18 @@
       text-decoration: none;
     }
 
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      justify-content: center;
+    }
+
+    .footer-brand img {
+      display: block;
+      opacity: 0.9;
+    }
+
     /* Responsive */
     @media (max-width: 768px) {
       .nav-links {
@@ -675,7 +725,22 @@
   <!-- Navigation -->
   <nav id="navbar">
     <div class="nav-inner">
-      <div class="logo">IndexYH</div>
+      <a class="logo" href="#hero" aria-label="IndexYH 首页">
+        <svg class="logo-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="iyNav" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#00d4aa"/>
+              <stop offset="1" stop-color="#6c5ce7"/>
+            </linearGradient>
+          </defs>
+          <path d="M256 26 L456 141 L456 371 L256 486 L56 371 L56 141 Z" fill="url(#iyNav)"/>
+          <g stroke="#0a0b0f" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M176 216 L256 290 L336 216"/>
+            <path d="M256 290 L256 374"/>
+          </g>
+        </svg>
+        <span class="logo-text">IndexYH</span>
+      </a>
       <ul class="nav-links">
         <li><a href="#about">关于</a></li>
         <li><a href="#projects">项目</a></li>
@@ -716,7 +781,7 @@
     <h2 class="section-title">关于我</h2>
     <div class="about-grid">
       <div class="about-card">
-        <div class="about-avatar">IY</div>
+        <div class="about-avatar"><img src="logo.svg" alt="IndexYH logo" width="80" height="80" /></div>
         <h3>IndexYH</h3>
         <p style="color: var(--text-muted); margin-top: 0.5rem;">Crypto Builder · Content Creator</p>
         <div class="about-stats">
@@ -923,7 +988,10 @@
   </section>
 
   <footer>
-    <p>© 2026 IndexYH · Built with curiosity</p>
+    <p class="footer-brand">
+      <img src="favicon.svg" alt="" width="20" height="20" />
+      <span>© 2026 IndexYH · Built with curiosity</span>
+    </p>
   </footer>
 
   <script>
