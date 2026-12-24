@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="IndexYH">
-  <path d="M207.45,53.91 Q256.00,26.00 304.55,53.91 L407.45,113.09 Q456.00,141.00 456.00,197.00 L456.00,315.00 Q456.00,371.00 407.45,398.91 L304.55,458.09 Q256.00,486.00 207.45,458.09 L104.55,398.91 Q56.00,371.00 56.00,315.00 L56.00,197.00 Q56.00,141.00 104.55,113.09 Z" fill="#c8f560"/>
-  <g stroke="#08090a" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M176 216 L256 290 L336 216"/>
-    <path d="M256 290 L256 374"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="IndexYH">
+  <defs>
+    <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ef4438"/>
+      <stop offset="1" stop-color="#d92418"/>
+    </linearGradient>
+  </defs>
+  <rect x="26" y="26" width="460" height="460" rx="124" fill="url(#rg)"/>
+  <rect x="26" y="26" width="460" height="460" rx="124" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="6"/>
+  <path d="M172 190 L256 288 L340 190" fill="none" stroke="#ffffff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 288 L256 372" fill="none" stroke="#ffffff" stroke-width="48" stroke-linecap="round"/>
 </svg>
